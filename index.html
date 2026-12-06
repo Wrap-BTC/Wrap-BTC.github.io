@@ -1,289 +1,241 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wrap BTC — Turn Bitcoin into an ERC-20 token</title>
-<meta name="description" content="Wrap BTC into an ERC-20 token for Ethereum DeFi, and unwrap back to native Bitcoin. Non-custodial interface for BTC holders using their own wallets.">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f8f6f2">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrap BTC — Turn Bitcoin into an Ethereum-Usable Token</title>
+<meta name="description" content="Wrap BTC to move Bitcoin's value onto Ethereum and other EVM chains as a 1:1-backed token. See how the custodial WBTC model and decentralized alternatives like tBTC mint, redeem and prove their reserves.">
 <link rel="canonical" href="https://wrap-btc.github.io/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Wrap BTC"><meta property="og:title" content="Wrap BTC — Turn Bitcoin into an ERC-20 token"><meta property="og:description" content="Wrap BTC into an ERC-20 token for Ethereum DeFi, and unwrap back to native Bitcoin. Non-custodial interface for BTC holders using their own wallets."><meta property="og:url" content="https://wrap-btc.github.io/"><meta property="og:image" content="https://wrap-btc.github.io/og-image.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Wrap BTC — Turn Bitcoin into an ERC-20 token"><meta name="twitter:description" content="Wrap BTC into an ERC-20 token for Ethereum DeFi, and unwrap back to native Bitcoin. Non-custodial interface for BTC holders using their own wallets."><meta name="twitter:image" content="https://wrap-btc.github.io/og-image.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wrap-btc.github.io/#organization","name":"Wrap BTC","url":"https://wrap-btc.github.io/","description":"Wrap BTC into an ERC-20 token for Ethereum DeFi, and unwrap back to native Bitcoin. Non-custodial interface for BTC holders using their own wallets.","logo":{"@type":"ImageObject","@id":"https://wrap-btc.github.io/#logo","url":"https://wrap-btc.github.io/icon.svg","caption":"Wrap BTC"}},{"@type":"WebSite","@id":"https://wrap-btc.github.io/#website","url":"https://wrap-btc.github.io/","publisher":{"@id":"https://wrap-btc.github.io/#organization"},"name":"Wrap BTC"},{"@type":"WebPage","@id":"https://wrap-btc.github.io/#webpage","url":"https://wrap-btc.github.io/","publisher":{"@id":"https://wrap-btc.github.io/#organization"},"name":"Wrap BTC — Turn Bitcoin into an ERC-20 token","isPartOf":{"@id":"https://wrap-btc.github.io/#website"},"mainEntity":{"@id":"https://wrap-btc.github.io/#app"},"breadcrumb":{"@id":"https://wrap-btc.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://wrap-btc.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wrap-btc.github.io/"},{"@type":"ListItem","position":2,"name":"Wrap BTC","item":"https://wrap-btc.github.io/"}]},{"@type":"WebApplication","@id":"https://wrap-btc.github.io/#app","url":"https://wrap-btc.github.io/","publisher":{"@id":"https://wrap-btc.github.io/#organization"},"name":"Wrap BTC","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Wrap BTC into an ERC-20 token for Ethereum DeFi, and unwrap back to native Bitcoin. Non-custodial interface for BTC holders using their own wallets.","isPartOf":{"@id":"https://wrap-btc.github.io/#website"}},{"@type":"FAQPage","@id":"https://wrap-btc.github.io/#faq","isPartOf":{"@id":"https://wrap-btc.github.io/#webpage"},"about":{"@id":"https://wrap-btc.github.io/#app"},"name":"Wrap BTC FAQ","mainEntity":[{"@type":"Question","name":"What does it mean to wrap BTC?","acceptedAnswer":{"@type":"Answer","text":"Wrapping BTC locks native bitcoin with a custodian or threshold network and mints an ERC-20 token that represents it 1:1 on an EVM chain. The token can then be used in Ethereum DeFi. Burning it later releases the BTC."}},{"@type":"Question","name":"Is wrapped BTC the same as real Bitcoin?","acceptedAnswer":{"@type":"Answer","text":"No. It tracks the price of BTC and is meant to be redeemable 1:1, but it is a token issued against BTC held by someone else. You rely on the custodian or network and its contracts to honor redemptions."}},{"@type":"Question","name":"Who holds the BTC behind a wrapped token?","acceptedAnswer":{"@type":"Answer","text":"It depends on the model. Some tokens use a single custodian, others a threshold network of signers, and others an exchange. Check the issuer\u0027s documentation and any published proof of reserves."}},{"@type":"Question","name":"How do I unwrap and get my BTC back?","acceptedAnswer":{"@type":"Answer","text":"You burn the wrapped token through the redeem flow and provide a Bitcoin address. The BTC is then sent to that address, minus the Bitcoin network fee and any redeem fee the model charges."}},{"@type":"Question","name":"What fees do I pay to wrap BTC?","acceptedAnswer":{"@type":"Answer","text":"You pay a Bitcoin network fee to send BTC and Ethereum gas for the token transactions. Some wrapper models also charge a mint or redeem fee, which is shown in the quote before you sign."}},{"@type":"Question","name":"Does this interface hold my BTC or tokens?","acceptedAnswer":{"@type":"Answer","text":"No. It is non-custodial: you send from your own Bitcoin wallet and receive in your own EVM wallet. You sign every transaction, and the interface never holds funds or keys."}}]}]}
-</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wrap BTC">
+<meta property="og:url" content="https://wrap-btc.github.io/">
+<meta property="og:image" content="https://wrap-btc.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wrap BTC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://wrap-btc.github.io/#website", "url": "https://wrap-btc.github.io/", "name": "Wrap BTC — Turn Bitcoin into an Ethereum-Usable Token"}, {"@type": "WebPage", "@id": "https://wrap-btc.github.io/#webpage", "url": "https://wrap-btc.github.io/", "name": "Wrap BTC — Turn Bitcoin into an Ethereum-Usable Token", "isPartOf": {"@id": "https://wrap-btc.github.io/#website"}, "description": "Wrap BTC to move Bitcoin's value onto Ethereum and other EVM chains as a 1:1-backed token. See how the custodial WBTC model and decentralized alternatives like tBTC mint, redeem and prove their reserves.", "datePublished": "2026-12-06", "dateModified": "2026-12-06"}, {"@type": "SoftwareApplication", "name": "Wrap BTC", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wrap-btc.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wrapping"}, {"@type": "ListItem", "position": 3, "name": "Wrap BTC"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it actually mean to Wrap BTC?", "acceptedAnswer": {"@type": "Answer", "text": "It means depositing native Bitcoin so it is held in reserve while a matching token is minted on Ethereum or another EVM chain. The token is a claim on that BTC, not a separate asset, and burning it releases the original coin."}}, {"@type": "Question", "name": "Why can't I just use Bitcoin directly in DeFi?", "acceptedAnswer": {"@type": "Answer", "text": "Bitcoin's scripting language does not support the general computation smart contracts need, so lending markets, liquidity pools and decentralized exchanges on Ethereum cannot read or move native BTC. A wrapped token gives Bitcoin a form those contracts can interact with."}}, {"@type": "Question", "name": "How is WBTC different from a decentralized wrap like tBTC?", "acceptedAnswer": {"@type": "Answer", "text": "WBTC uses a single custodian that holds the BTC reserve and publishes attestations proving it. tBTC spreads custody across a distributed network of signers using threshold cryptography, so no single party controls the deposited Bitcoin."}}, {"@type": "Question", "name": "Is a wrapped token always backed one-to-one?", "acceptedAnswer": {"@type": "Answer", "text": "That is the design goal of every major wrap, and it is what keeps the token's price tracking Bitcoin's. You can check the backing yourself by comparing circulating token supply against the provider's published reserve address."}}, {"@type": "Question", "name": "Can I unwrap back to native Bitcoin whenever I want?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, that is the point of the mint-and-burn design. You submit the wrapped token to be burned, provide a Bitcoin payout address, and the provider releases the equivalent BTC once the burn is confirmed."}}, {"@type": "Question", "name": "Does wrapping change Bitcoin's total supply?", "acceptedAnswer": {"@type": "Answer", "text": "No. Wrapping moves existing BTC into a reserve and issues a receipt against it; it does not create new Bitcoin. Unwrapping simply returns that same BTC to circulation on its own network."}}, {"@type": "Question", "name": "Which wrapped BTC has the most liquidity for DeFi?", "acceptedAnswer": {"@type": "Answer", "text": "WBTC remains the most widely integrated across lending markets, exchanges and liquidity pools, which is visible in trackers like DefiLlama, though decentralized alternatives are growing as more protocols add support for them."}}]}]}</script>
 <style>
-@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
-:root{
- --bg:#f8f6f2;--card:#fff;--ink:#1c1206;--muted:#737b88;--faint:#aeb4bf;
- --line:#efebe4;--line-2:#e6e0d6;--panel:#f9f7f4;--panel-2:#f1ece5;
- --accent:#f7931a;--accent-hover:#e8850e;--accent-ink:#9a4d00;--accent-soft:#feefd9;--accent-on:#1c1206;--promo:#fff4e3;--text-2:#4b5563;
- --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
- --ease:cubic-bezier(.2,.7,.2,1);
- --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
+:root{--bg:#120D09;--surface:#1E1711;--text:#F4EDE3;--muted:#A89878;--accent:#FBAE3C;--accent-ink:#1C1402;--radius:11px;--display:"Lexend";--body:"Inter"}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
-a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
-img{display:block;max-width:100%}
-h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
-
-.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
-.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
-.brand img{width:28px;height:28px}
-.nlinks{display:flex;align-items:center;gap:20px}
-.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
-.nlinks a:hover{color:var(--ink)}
-.spacer{flex:1}
-main{flex:1}
-.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.chain img{width:20px;height:20px;border-radius:50%}
-.chain:hover{background:var(--line-2)}
-.chain .cv{width:12px;height:12px;color:var(--muted)}
-.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.connect:hover{border-color:var(--faint);background:var(--panel)}
-
-.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
-h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
-
-.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
-.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
-.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tab:hover{background:var(--panel-2);color:var(--ink)}
-.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
-.tabs .sp{flex:1}
-.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
-.tabs .ic svg{width:18px;height:18px}
-
-.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
-.promo-txt{flex:1;min-width:0}
-.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
-.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
-.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
-.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
-.pico img{width:100%;height:100%;object-fit:contain;display:block}
-.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
-.promo-flow .promo-sub{max-width:44ch}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
-.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
-.fi img{width:100%;height:100%;display:block}
-.fi svg{width:20px;height:20px}
-.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
-.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
-.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
-.cta-wrap{padding:20px}
-.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
-.cta:hover{background:var(--accent-hover)}
-.cta:active{transform:scale(.99)}
-@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
-
-.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
-.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
-.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
-.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
-.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
-.lcard>summary::-webkit-details-marker{display:none}
-.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
-.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
-.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
-.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
-.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
-.lbody{padding:4px 24px 24px;max-width:660px}
-.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
-.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
-.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
-.lbody p+p{margin-top:8px}
-.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
-.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
-.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
-.lbody strong,.lbody b{color:var(--ink);font-weight:500}
-.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
-.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
-.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
-.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
-.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
-.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
-.lbody td{color:var(--text-2)}
-.lfaq h3{margin-top:16px;font-size:16px}
-
-footer{border-top:1px solid var(--line-2);background:var(--card)}
-.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
-.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
-.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-
-@media(max-width:1120px){.nlinks{display:none}}
-@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
-@media(max-width:560px){
-  .nav{padding:12px 16px;gap:8px}
-  .brand{font-size:16px}
-  .brand img{width:24px;height:24px}
-  .chain{height:36px;padding:0 8px;gap:4px}
-  .chain span{display:none}
-  .connect{height:36px;padding:0 12px;font-size:13px}
-  .hero{padding:24px 16px 40px}
-  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
-  .learn{margin-top:40px;padding:0 16px 56px}
-}
+html{scroll-behavior:smooth;scroll-padding-top:2rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit;text-underline-offset:.25em}
+a:hover{color:var(--accent)}
+button,input,select,textarea{font:inherit}
+input,select{color:var(--text);accent-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+img,svg{max-width:100%;vertical-align:middle}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.c0bc33a{width:min(1200px,calc(100% - 4rem));margin-inline:auto}
+.c2c49ec{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-bottom:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
+.cec5d77{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;font:650 1.3rem/1.2 var(--display);letter-spacing:-.04em}
+.c82dac0{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--accent-ink);border-radius:calc(var(--radius)*.5)}
+.c82dac0 svg{width:23px;height:23px}
+.c38ee01{display:flex;align-items:center;gap:1.8rem;font-size:.875rem;font-weight:550}
+.c38ee01 a{text-decoration:none}
+.c38ee01 .c4c842d{padding:.6rem 1rem;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:var(--radius)}
+.cfc6a55{padding-block:1.5rem;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.ca14f2a{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:0;padding:0;list-style:none}
+.ca14f2a a{text-decoration:none}
+.ca14f2a [aria-current="page"]{color:var(--text)}
+.c62ab65{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:clamp(1.75rem,5vw,4rem);padding-block:2rem 3.5rem}
+.cfc63a1{min-width:0}
+.cbb8ce2{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1.25rem;color:var(--muted);font-size:.875rem}
+.cbb8ce2::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent)}
+h1{margin:0;font:550 clamp(2.65rem,5vw,4.75rem)/1.06 var(--display);letter-spacing:-.055em;overflow-wrap:anywhere;text-wrap:balance}
+h1 em{color:var(--accent);font-style:normal}
+.caf9632{max-width:36rem;margin:1.6rem 0 2rem;color:var(--muted);font-size:1.1rem;line-height:1.8}
+.c7ee039{display:inline-flex;justify-content:center;align-items:center;gap:1.4rem;min-height:54px;padding:.9rem 1.4rem;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 86%,var(--text)));color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent-ink) 12%,transparent);border-radius:var(--radius);font-weight:650;text-decoration:none;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 20%,transparent);transition:transform .2s,box-shadow .2s}
+.c7ee039 svg{width:20px;height:20px;flex:none}
+.c7ee039:hover{color:var(--accent-ink);transform:translateY(-2px);box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 28%,transparent)}
+.cb781ff{display:flex;align-items:center;gap:.5rem;margin:1.2rem 0 0;color:var(--muted);font-size:.8rem}
+.cb781ff svg{width:16px;height:16px;color:var(--accent)}
+.c39b8bf{position:relative;min-width:0;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:calc(var(--radius) + 12px);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 13%,var(--bg)),color-mix(in srgb,var(--surface) 70%,var(--bg)));box-shadow:0 28px 64px -28px color-mix(in srgb,var(--text) 24%,transparent)}
+.c2a57e6{padding:clamp(1.25rem,3vw,2rem);background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-radius:var(--radius)}
+.c8e8c39{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.7rem}
+.c8e8c39 h2{margin:0;font:600 1.2rem/1.3 var(--display);letter-spacing:-.025em}
+.ca01ab3{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.72rem;white-space:nowrap}
+.ca01ab3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.c7893d1{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:.7rem;margin-bottom:1.7rem}
+.cfac1c5{min-width:0;padding:.9rem 1rem;background:color-mix(in srgb,var(--bg) 70%,var(--surface));border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-radius:calc(var(--radius)*.7)}
+.c2e3249{display:block;margin-bottom:.65rem;color:var(--muted);font-size:.75rem}
+.cb14478{display:flex;align-items:center;gap:.5rem;min-height:32px;font:600 .95rem/1.3 var(--display);overflow-wrap:anywhere}
+.cb14478 img,.cb14478 svg{width:auto;height:32px;max-width:100%;object-fit:contain}
+.cbeb31e{display:grid;place-items:center;width:36px;height:36px;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);border-radius:50%;color:var(--accent)}
+.cbeb31e svg{width:18px;height:18px}
+.cf60981{display:block;margin-bottom:.55rem;font-size:.8rem;font-weight:550}
+.cfb8c9b{display:flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border:1px solid color-mix(in srgb,var(--text) 19%,transparent);border-radius:calc(var(--radius)*.7);background:var(--bg);transition:border-color .2s}
+.cfb8c9b:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+.cfb8c9b input{width:100%;min-width:0;padding:0;border:0;border-radius:0;background:var(--bg);font:550 1.9rem/1.5 var(--display);font-variant-numeric:tabular-nums}
+.cfb8c9b input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cfb8c9b span{color:var(--muted);font-size:.8rem}
+.cee359b{margin:.5rem 0 1.2rem;color:var(--muted);font-size:.73rem}
+.c064248{margin:-.65rem 0 1rem;color:var(--text);font-size:.8rem}
+.caf2371{padding:1.2rem;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:calc(var(--radius)*.7);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface))}
+.cedaa70{display:block;color:var(--muted);font-size:.8rem}
+.c18a1db{display:block;margin:.35rem 0 1.2rem;font:600 clamp(1.65rem,3vw,2.25rem)/1.25 var(--display);letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.c18a1db small{color:var(--muted);font:400 .8rem/1.5 var(--body);letter-spacing:0}
+.c88824a{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-top:1rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+.cd91c3b{display:block;color:var(--muted);font-size:.72rem}
+.c090f33{display:block;margin-top:.2rem;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+.c2a57e6 .c7ee039{width:100%;margin-top:1.3rem;justify-content:space-between}
+.c93b119{margin-top:1rem;color:var(--muted);font-size:.73rem}
+.c93b119 summary{cursor:pointer;width:fit-content;text-underline-offset:.2em}
+.c93b119 summary:hover{color:var(--text)}
+.c93b119 p{margin:.7rem 0 0}
+.c7f3ae8{margin:0;font:550 1.75rem/1.2 var(--display);letter-spacing:-.035em}
+.ca80cbc{padding:2rem 2.25rem;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius)}
+.ca80cbc .c7f3ae8{margin-bottom:1.5rem}
+.c9d919a{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.c87e984{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}
+.c87e984 caption{text-align:left;margin-bottom:1rem;color:var(--muted)}
+.c87e984 th,.c87e984 td{padding:1rem 1.1rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent);vertical-align:top;overflow-wrap:anywhere}
+.c87e984 th{color:var(--muted);font-weight:500}
+.c87e984 thead{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.c87e984 thead th{color:var(--text);font-weight:600}
+.c87e984 tbody tr:last-child>*{border-bottom:0}
+.c87e984 tbody tr:hover{background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
+.c4bd3cc{max-width:820px;margin:4.5rem auto}
+.c70e335{margin:0 0 3.5rem;scroll-margin-top:2rem}
+.cb2b98c{margin:0 0 1.25rem;font:550 clamp(1.65rem,3vw,2.25rem)/1.2 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.c45e5fc{color:var(--muted);font-size:1.025rem;line-height:1.9;overflow-wrap:anywhere}
+.c45e5fc p{margin:0 0 1.25rem}
+.c45e5fc h3{margin:1.75rem 0 .75rem;color:var(--text);font:600 1.25rem/1.35 var(--display);letter-spacing:-.02em}
+.c45e5fc strong{color:var(--text);font-weight:600}
+.c45e5fc a,.cfff26a a,.cba2cd4 a{color:var(--accent);text-decoration-thickness:1px}
+.c45e5fc ul,.c45e5fc ol,.cfff26a ul,.cfff26a ol{padding-left:1.4rem}
+.c45e5fc li+li{margin-top:.55rem}
+.c45e5fc li::marker{color:var(--accent)}
+.c45e5fc blockquote{margin:1.5rem 0;padding:1rem 1.5rem;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;color:var(--text)}
+.c45e5fc img{height:auto;border-radius:var(--radius)}
+.c45e5fc table{width:100%;border-collapse:collapse}
+.c45e5fc td,.c45e5fc th{padding:.75rem;border-bottom:1px solid color-mix(in srgb,var(--text) 12%,transparent);text-align:left}
+.cece771{margin:.8rem 0;padding:0 1.4rem;border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:var(--radius);background:var(--surface)}
+.c9ca77b{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;min-height:72px;padding:1.2rem 0;cursor:pointer;list-style:none;font:550 1.05rem/1.5 var(--display)}
+.c9ca77b::-webkit-details-marker{display:none}
+.c9ca77b::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);font:400 1.25rem/1 var(--body)}
+.cece771[open]{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.cece771[open]>.c9ca77b::after{content:"−"}
+.cfff26a{padding:0 2.8rem 1.3rem 0;color:var(--muted);line-height:1.85;overflow-wrap:anywhere}
+.cfff26a p{margin:.25rem 0 .75rem}
+.c814727{display:grid;grid-template-columns:1fr 2fr;gap:2rem;padding:2.5rem 0;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
+.caa2c9f{margin:0;padding:0;list-style:none}
+.cba2cd4{padding:.7rem 0;border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent);color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
+.cba2cd4:first-child{padding-top:0}
+.cba2cd4:last-child{border-bottom:0}
+.c6342db{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding-block:1.75rem 2.5rem;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent);color:var(--muted);font-size:.8rem}
+.c90aa5b{color:var(--text);font:600 1rem/1.3 var(--display);letter-spacing:-.025em}
+.cada7fd{margin:0}
+@media(min-width:1100px){.c39b8bf{transform:rotate(1deg)}.c2a57e6{transform:rotate(-1deg)}}
+@media(max-width:850px){.c62ab65{grid-template-columns:1fr;gap:2.5rem;padding-block:1.5rem 3.5rem}.cfc63a1{max-width:650px}.c39b8bf{width:100%;max-width:580px;justify-self:center}.c4bd3cc{margin-block:3.5rem}.c38ee01{gap:1rem}h1{max-width:14ch}}
+@media(max-width:540px){.c0bc33a{width:calc(100% - 2rem)}.c2c49ec{min-height:76px;gap:1rem}.c38ee01>a:not(.c4c842d){display:none}.c38ee01 .c4c842d{padding:.5rem .8rem}.cfc6a55{padding-block:1.1rem}.c62ab65{padding-top:1rem}.cfc63a1>.c7ee039{width:100%;justify-content:space-between}.caf9632{font-size:1rem}.c39b8bf{padding:7px;border-radius:calc(var(--radius) + 7px)}.c2a57e6{padding:1.1rem}.c7893d1{gap:.4rem;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}.cbeb31e{width:30px;height:30px}.cfac1c5{padding:.8rem}.ca80cbc{padding:1.4rem 1rem}.c87e984 th,.c87e984 td{padding:.85rem .65rem}.cece771{padding-inline:1rem}.cfff26a{padding-right:0}.c814727{grid-template-columns:1fr;gap:1.4rem}.c6342db{align-items:flex-start;flex-direction:column;gap:.65rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.c7ee039:hover{transform:none}}
 </style>
-<link rel="prerender" href="/dashboard/">
-<link rel="prefetch" href="/dashboard/" as="document">
-<link rel="preload" href="/dashboard/" as="document">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
-</defs></svg>
-
-<header class="nav">
-  <a class="brand" href="index.html" aria-label="Wrap BTC home"><img src="icon.svg" alt=""><span>Wrap BTC</span></a>
-  <nav class="nlinks" aria-label="Primary">
-    <a href="#overview">What is it</a>
-    <a href="#compare">Wrapped vs native</a>
-    <a href="#how">How to wrap</a>
-    <a href="#fees">Fees</a>
-    <a href="#security">Security</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-  <span class="spacer"></span>
-  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/coin-btc.svg" alt=""><span>Bitcoin</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
-  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
-</header>
-
-<main>
-  <section class="hero">
-    <h1>Wrap BTC</h1>
-
-    <section class="card" aria-label="Wrap BTC">
-      <div class="tabs">
-        <button class="tab on" type="button">Wrap</button>
-        <button class="tab" type="button">Unwrap</button>
-        <span class="sp"></span>
-        <button class="ic gear" type="button" aria-label="Settings" data-toast="Settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
-      </div>
-
-      <div class="promo">
-        <div class="promo-txt">
-          <h2 class="promo-h">Wrap BTC for use on Ethereum</h2>
-          <p class="promo-sub">Send BTC from your wallet, receive a wrapped token in your EVM wallet. Fees shown first.</p>
-        </div>
-        <div class="promo-grid" aria-hidden="true">
-          <span class="pico"><img src="assets/coin-btc.svg" alt=""></span>
-          <span class="pico"><img src="assets/coin-wbtc.svg" alt=""></span>
-          <span class="pico"><img src="assets/ethereum-eth.svg" alt=""></span>
-          <span class="pico"><img src="assets/net-arbitrum.svg" alt=""></span>
-        </div>
-      </div>
-
-      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Wrap BTC</a></div>
-    </section>
-  </section>
-
-  <section class="learn" id="learn">
-    <p class="learn-h">Learn about wrapping BTC</p>
-    <div class="lrow">
-      <details class="lcard" name="learn" id="overview"><summary><span>What is it</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What it means to wrap BTC</h2>
-<p>Bitcoin runs on its own network and cannot be used directly by Ethereum smart contracts. To <strong>wrap BTC</strong> is to lock native bitcoin with a custodian or a threshold network and receive an <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="nofollow noopener">ERC-20</a> token that represents it one-to-one on an EVM chain.</p>
-<h3>Why people do it</h3>
-<p>A wrapped token behaves like any other ERC-20, so it can be supplied to lending markets, traded on DEXs or used as collateral. Holders who want to keep Bitcoin exposure while using Ethereum DeFi are the main audience.</p>
-<h3>Different models</h3>
-<p>Designs differ in who holds the real BTC. WBTC uses a custodian, tBTC relies on a threshold network of signers, and cbBTC is issued by an exchange. These are examples of models only; this page is not affiliated with any of them.</p>
-<h3>Unwrapping</h3>
-<p>Redeeming reverses the process: the wrapped token is burned and the same amount of native BTC is released to a Bitcoin address you provide, less any fees.</p></div></details>
-
-      <details class="lcard" name="learn" id="compare"><summary><span>Wrapped vs native</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Wrapped BTC vs native BTC</h2>
-<p>Both track the price of bitcoin, but they live on different networks and carry different risks. Wrapping trades some trust assumptions for access to smart contracts.</p>
-<div class="tbl"><table><caption>Wrapped BTC vs native BTC</caption><thead><tr><th scope="col"></th><th scope="col">Wrapped BTC</th><th scope="col">Native BTC</th></tr></thead><tbody><tr><th scope="row">Network</th><td>Ethereum or another EVM chain, as an ERC-20 token</td><td>Bitcoin network</td></tr><tr><th scope="row">Custody</th><td>Real BTC held by a custodian or threshold network</td><td>You hold the keys, no third party</td></tr><tr><th scope="row">DeFi use</th><td>Lending, DEXs and collateral on EVM chains</td><td>Not usable by Ethereum contracts</td></tr><tr><th scope="row">Fees</th><td>Bitcoin fee, possible mint or redeem fee, ETH gas</td><td>Bitcoin network fee only</td></tr></tbody></table></div>
-<h3>The trade-off</h3>
-<p>Wrapped BTC adds a counterparty or protocol you must trust. If you only intend to hold bitcoin, native BTC avoids that risk entirely.</p></div></details>
-
-      <details class="lcard" name="learn" id="how"><summary><span>How to wrap</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to wrap BTC</h2>
-<h3>Mint and redeem</h3>
-<p>Wrapping is a deposit on the Bitcoin side followed by a mint on the EVM side. The exact flow depends on the wrapper model you choose, and the interface shows the expected amount before you sign.</p>
-<h3>Step by step</h3>
-<ol>
-<li>Choose the wrapped token and enter the amount of BTC you want to wrap.</li>
-<li>Enter your own EVM wallet address as the place to receive the token.</li>
-<li>Send BTC from your own Bitcoin wallet to the deposit address shown, and wait for the required confirmations.</li>
-<li>Once the wrapper confirms the deposit, the ERC-20 token is minted to your EVM wallet.</li>
-<li>To unwrap, burn the token and give a Bitcoin address; the BTC is released after the redeem step completes.</li>
-</ol>
-<p>Send only the exact asset and network the quote asks for, and double-check both addresses before sending.</p></div></details>
-
-      <details class="lcard" name="learn" id="fees"><summary><span>Fees</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What wrapping BTC costs</h2>
-<h3>Bitcoin network fee</h3>
-<p>Sending BTC to the deposit address, and receiving BTC when you unwrap, involves a normal Bitcoin miner fee that depends on network demand.</p>
-<h3>Wrapper fee</h3>
-<p>Some models charge a mint or redeem fee, while others charge none or build costs into the process. Where a fee applies, it is included in the quote shown before you confirm.</p>
-<h3>Ethereum gas</h3>
-<p>Approving, minting, redeeming or moving the token on the EVM side are transactions paid in native ETH. See how <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="nofollow noopener">gas works</a>. Keep a little ETH in your EVM wallet, since holding wrapped BTC does not pay for gas.</p></div></details>
-
-      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Trust and safety when wrapping</h2>
-<h3>Someone holds the real BTC</h3>
-<p>A wrapped token is a claim on bitcoin held elsewhere. Its value depends on the custodian, the signer network and the smart contracts behind it, so the risk is never the same as holding BTC yourself.</p>
-<h3>Non-custodial interface</h3>
-<p>You send from your own Bitcoin wallet and receive in your own EVM wallet. The interface never holds your funds or keys.</p>
-<h3>Before you wrap</h3>
-<ul>
-<li>Verify proof of reserves where the issuer publishes it, and read how redemptions work.</li>
-<li>Check the token contract address; lookalike tokens are common.</li>
-<li>Confirm both the Bitcoin deposit address and your EVM address before sending.</li>
-<li>Bridge or minting contracts can contain bugs, so only wrap what you can afford to risk.</li>
-</ul></div></details>
-
-      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>Wrap BTC FAQ</h2>
-<h3>What does it mean to wrap BTC?</h3>
-<p>Wrapping BTC locks native bitcoin with a custodian or threshold network and mints an ERC-20 token that represents it 1:1 on an EVM chain. The token can then be used in Ethereum DeFi. Burning it later releases the BTC.</p>
-<h3>Is wrapped BTC the same as real Bitcoin?</h3>
-<p>No. It tracks the price of BTC and is meant to be redeemable 1:1, but it is a token issued against BTC held by someone else. You rely on the custodian or network and its contracts to honor redemptions.</p>
-<h3>Who holds the BTC behind a wrapped token?</h3>
-<p>It depends on the model. Some tokens use a single custodian, others a threshold network of signers, and others an exchange. Check the issuer's documentation and any published proof of reserves.</p>
-<h3>How do I unwrap and get my BTC back?</h3>
-<p>You burn the wrapped token through the redeem flow and provide a Bitcoin address. The BTC is then sent to that address, minus the Bitcoin network fee and any redeem fee the model charges.</p>
-<h3>What fees do I pay to wrap BTC?</h3>
-<p>You pay a Bitcoin network fee to send BTC and Ethereum gas for the token transactions. Some wrapper models also charge a mint or redeem fee, which is shown in the quote before you sign.</p>
-<h3>Does this interface hold my BTC or tokens?</h3>
-<p>No. It is non-custodial: you send from your own Bitcoin wallet and receive in your own EVM wallet. You sign every transaction, and the interface never holds funds or keys.</p></div></details>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="foot"><span>&copy; 2026 Wrap BTC</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; BTC to ERC-20</span></div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<div class="c0bc33a">
+<nav class="c2c49ec" aria-label="Main navigation">
+<a class="cec5d77" href="#hero"><span class="c82dac0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>Compare</a>
+<div class="c38ee01"><a href="#facts">Key facts</a><a href="#guide">Guide</a><a href="#sources">Sources</a><a class="c4c842d" href="dashboard/">Wrap ↗</a></div>
+</nav>
+<div class="cfc6a55"><nav class="ca14f2a" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Wrapping</span> <span>/</span> <span>Wrap BTC</span></nav></div>
+<section class="c62ab65" id="hero" aria-labelledby="hero-title">
+<div class="cfc63a1">
+<p class="cbb8ce2">Wrap & unwrap</p>
+<h1 id="hero-title">Wrap <em>BTC</em>.</h1>
+<p class="caf9632">To Wrap BTC is to lock native Bitcoin with a custodian or a decentralized vault and receive a matching token on Ethereum or another EVM chain, so Bitcoin's value can move through smart contracts that the Bitcoin network itself cannot run. Bitcoin has no general-purpose virtual machine, so it cannot be lent, pooled or swapped inside Ethereum's DeFi contracts in its native form — a wrapped token stands in for it, backed one-to-one by real BTC held in reserve. You pick a custodian or protocol, send BTC to its deposit address, and a token like WBTC or tBTC appears in your wallet at the same value, ready to unwrap back to native Bitcoin whenever you choose.</p>
+<a class="c7ee039" href="dashboard/">Wrap <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<p class="cb781ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Explore fees and timing below</p>
+</div>
+<aside class="c39b8bf" aria-labelledby="estimator-title">
+<div class="c2a57e6">
+<div class="c8e8c39"><h2 id="estimator-title">Wrap estimator</h2><span class="ca01ab3">Auto-updating</span></div>
+<div class="c7893d1">
+<div class="cfac1c5"><span class="c2e3249">From</span><div class="cb14478"><img src="assets/tokens/btc.svg" alt="Bitcoin" width="28" height="28"></div></div>
+<span class="cbeb31e" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+<div class="cfac1c5"><span class="c2e3249">To</span><div class="cb14478"></div></div>
+</div>
+<label class="cf60981" for="amount">Amount</label>
+<div class="cfb8c9b"><input id="amount" type="number" inputmode="decimal" min="1" max="1000000000" step="0.01" value="1000" aria-describedby="amount-hint amount-error"><span>units</span></div>
+<p class="cee359b" id="amount-hint">Enter 1–1,000,000,000 units, up to 2 decimal places.</p>
+<p class="c064248" id="amount-error" hidden></p>
+<div class="caf2371" role="status" aria-live="polite" aria-atomic="true">
+<span class="cedaa70">Estimated amount received</span>
+<output class="c18a1db" id="received" for="amount">—</output>
+<div class="c88824a">
+<div><span class="cd91c3b">Estimated fee</span><output class="c090f33" id="fee" for="amount">—</output></div>
+<div><span class="cd91c3b">Estimated time</span><output class="c090f33" id="time" for="amount">—</output></div>
+</div>
+</div>
+<a class="c7ee039" href="dashboard/">Wrap <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<details class="c93b119"><summary>How the estimate is calculated</summary><p>Fee = 0.5 units + 0.35% of the amount, rounded to 2 decimals. Amount received = amount − fee. Time = 2 minutes + 1 minute per 10,000 units, rounded up.</p></details>
+<noscript><p class="cee359b">Enable JavaScript to calculate fees and timing.</p></noscript>
+</div>
+</aside>
+</section>
+<section class="ca80cbc" id="facts" aria-labelledby="facts-title"><h2 class="c7f3ae8" id="facts-title">Key facts</h2><div class="c9d919a" role="region" aria-label="Key facts table" tabindex="0"><table class="c87e984"><tbody><tr><th scope="row">Underlying asset</th><td>Native Bitcoin (BTC)</td></tr>
+<tr><th scope="row">Wrapped standard</th><td>ERC-20 token on Ethereum (and bridged to other EVM chains)</td></tr>
+<tr><th scope="row">Backing ratio</th><td>1:1 — one wrapped token per BTC held in reserve</td></tr>
+<tr><th scope="row">Custodial model</th><td>WBTC — merchant requests mint, custodian holds the BTC</td></tr>
+<tr><th scope="row">Decentralized model</th><td>tBTC — distributed signers replace a single custodian</td></tr>
+<tr><th scope="row">Redemption</th><td>Burn the wrapped token to release the underlying BTC</td></tr></tbody></table></div></section>
+<main class="c4bd3cc" id="guide"><section class="c70e335"><h2 class="cb2b98c">What It Means to Wrap BTC</h2><div class="c45e5fc"><strong>To Wrap BTC means depositing native Bitcoin so it is held in reserve while a mirror token of equal value is minted on a smart-contract network such as Ethereum.</strong> The wrapped token is not a new asset with its own price; it is a claim on the BTC sitting behind it, and its price tracks Bitcoin because anyone holding enough of the token can redeem it for the real thing. This separation — Bitcoin stays where it is, a receipt moves instead — is a pattern <a href="https://en.wikipedia.org/wiki/Wrapped_bitcoin" rel="nofollow noopener" target="_blank">documented on Wikipedia</a> and is what lets Bitcoin's value participate in markets it was never built to run on.<h3>A receipt, not a copy</h3>The wrapped token is best understood as a <strong>claim</strong> rather than a duplicate of Bitcoin. Minting one does not create new Bitcoin supply; it moves existing BTC into a reserve and issues a tradeable receipt against it. Burning the receipt reverses the process and the underlying coin becomes spendable on the Bitcoin network again, visible on any <a href="https://mempool.space/" rel="nofollow noopener" target="_blank">Bitcoin block explorer</a>.<h3>Where the token can travel</h3>Once minted, a wrapped BTC token behaves like any other ERC-20 asset. It can sit in a wallet, trade on an exchange, or be deposited into a lending market or liquidity pool, and its balance and transfers are visible on <a href="https://etherscan.io/" rel="nofollow noopener" target="_blank">Etherscan</a> the same way any other token's activity is.</div></section>
+<section class="c70e335"><h2 class="cb2b98c">Why Wrap BTC for Ethereum</h2><div class="c45e5fc">Bitcoin's scripting language is deliberately limited; it was designed for secure, simple value transfer, not for the general computation that smart contracts need. Ethereum and other EVM chains run the lending, trading and yield contracts that make up most of DeFi, so an asset has to exist there natively to use them. You wrap BTC precisely to cross that gap — the coin itself never leaves the Bitcoin chain, but a token standing in for it becomes usable everywhere Ethereum contracts run. Holding Bitcoin exposure and earning on-chain yield used to be mutually exclusive choices; wrapping is the piece that removed that trade-off by giving Bitcoin a form a smart contract can actually hold, approve and move.<h3>DeFi needs a programmable form</h3>Supplying Bitcoin as collateral on a lending protocol, pairing it in a liquidity pool, or routing it through a decentralized exchange all require an asset that smart contracts can read and move. A wrapped token satisfies that requirement while keeping its value pegged to BTC, documented across trackers like <a href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama</a>.<h3>Liquidity follows where the token lives</h3>Most on-chain trading volume and the deepest DeFi liquidity sit on Ethereum and a handful of other EVM chains, not on the Bitcoin network itself. Wrapping gives Bitcoin holders access to that liquidity without selling their BTC exposure.<h3>No native yield on Bitcoin itself</h3>The Bitcoin network has no lending markets, no liquidity pools and no staking contracts built into its protocol, so BTC sitting in a cold wallet produces nothing on its own. Once you Wrap BTC, the resulting token can be supplied to a money market or paired in a pool, turning otherwise idle Bitcoin into collateral that earns while the underlying coin stays fully redeemable.</div></section>
+<section class="c70e335"><h2 class="cb2b98c">The Custodial Model Behind Wrap BTC</h2><div class="c45e5fc">The original and still most-used way to Wrap BTC is the custodial model used by WBTC: a merchant takes your deposit request, a custodian holds the actual Bitcoin in cold storage, and the custodian instructs the smart contract to mint the matching token to your address. Redeeming runs the same path backward — you send the token to be burned, and the custodian releases the equivalent BTC. The system's trust rests on the custodian actually holding what it claims.<h3>Mint and burn, not swap</h3>Minting and burning are the two operations that keep the peg honest: new tokens appear only when new BTC enters the reserve, and tokens disappear only when BTC leaves it. There is no pool swapping one for the other behind the scenes — the <a href="https://wbtc.network/" rel="nofollow noopener" target="_blank">WBTC network</a> publishes the mint-and-burn transactions that back every token in circulation.<h3>Proof of reserves</h3>Because the peg depends on the custodian's holdings matching the token supply, reserve attestations and on-chain reserve addresses let anyone check that the BTC backing is real rather than assumed. Comparing the circulating supply against the published reserve address is the simplest independent check available to any holder.</div></section>
+<section class="c70e335"><h2 class="cb2b98c">How to Wrap BTC, Step by Step</h2><div class="c45e5fc">The mechanics are consistent across custodial and decentralized routes, even though who holds the BTC differs. Here is the flow most providers follow.<ul><li>Choose a provider — a custodial service like WBTC or a decentralized protocol like tBTC — and connect a wallet that can receive an EVM token.</li><li>Generate or confirm the dedicated Bitcoin deposit address the provider assigns to your request.</li><li>Send BTC from your own wallet to that deposit address and wait for Bitcoin network confirmations.</li><li>Once confirmations clear, the matching wrapped token is minted to your EVM address at a 1:1 rate.</li><li>Use the token in DeFi, or later burn it through the same provider to redeem native BTC back to a Bitcoin address.</li></ul></div></section>
+<section class="c70e335"><h2 class="cb2b98c">Wrap BTC Options Compared</h2><div class="c45e5fc">Not every way to Wrap BTC carries the same trust assumptions. The table below lines up the main routes against who holds custody, how trust is enforced, and what to check before relying on the peg.<table><thead><tr><th>Route</th><th>Custody model</th><th>What backs the peg</th></tr></thead><tbody><tr><td>WBTC</td><td>Single custodian holds BTC</td><td>Reserve attestations and on-chain proof-of-reserve address</td></tr><tr><td>tBTC</td><td>Distributed signer network</td><td>Threshold cryptography across independent operators, no single custodian</td></tr><tr><td>Exchange-wrapped BTC</td><td>Exchange's own balance sheet</td><td>Exchange solvency and its own reserve reporting</td></tr></tbody></table></div></section>
+<section class="c70e335"><h2 class="cb2b98c">Decentralized Ways to Wrap BTC</h2><div class="c45e5fc">A custodian is a single point of trust: if it fails or acts dishonestly, the peg can break. Decentralized alternatives such as tBTC spread custody across a distributed network of signers who collectively hold the keys to the deposited BTC, using threshold cryptography so no single party can move the reserve alone. The trade-off is usually a slower or more complex minting process in exchange for not depending on one institution's honesty and solvency.<h3>Threshold signing instead of one key</h3>Rather than one custodian's private key controlling the BTC reserve, a threshold scheme splits control across many independent operators, requiring a quorum of them to agree before funds move. Losing or compromising a single operator does not expose the reserve.<h3>Permissionless minting</h3>Decentralized wrapping protocols typically let anyone deposit and mint without approval from a merchant, closer to how the rest of DeFi is meant to work, though liquidity and integrations across exchanges and lending markets are still generally deeper for the established custodial token.<h3>Choosing between the two models</h3>Neither approach is strictly better in every case. A custodial token like WBTC tends to offer the deepest liquidity and the widest acceptance across lending markets and exchanges, which matters if you plan to move large amounts quickly. A distributed-signer wrap like tBTC trades some of that liquidity for not resting on a single institution's solvency, which matters more if you plan to hold the wrapped position for a long time. Many holders split a position across both rather than treating the choice as all-or-nothing.</div></section>
+<section class="c70e335"><h2 class="cb2b98c">Checking a Wrap and Unwinding It Safely</h2><div class="c45e5fc">Before trusting any wrapped token, verify the basics yourself rather than taking a provider's marketing at face value: confirm the token contract address against the provider's own documentation, check that circulating supply lines up with published reserves, and understand the exact redemption path before you need it. Unwrapping follows the same pattern everywhere — submit the token to be burned, specify a Bitcoin payout address, and wait for the provider to release native BTC once the burn is confirmed. Keep a record of which route you used, since a WBTC token and a tBTC token are not interchangeable even though both track Bitcoin's price, and either side of a transfer can still be traced on <a href="https://mempool.space/" rel="nofollow noopener" target="_blank">mempool.space</a> or Etherscan.<h3>Fees and timing to expect</h3>Expect to pay Bitcoin network fees on the deposit side and Ethereum gas for the mint transaction, with the wrapped token usually landing within an hour once confirmations clear. Redemption runs on a similar clock: the burn transaction confirms quickly on the EVM side, then the Bitcoin payout follows once the provider's own confirmation threshold is met.<h3>Reading the contract before you trust it</h3>A wrapped token's safety rests on the contract and the reserve behind it, not on its ticker symbol alone. Matching the contract address on Etherscan against the provider's published address, and checking that the holder count and transfer history look like genuine activity rather than a copy, takes a few minutes and rules out an entire category of mistake before any BTC moves.</div></section><section class="c70e335 c8826cc" id="related"><h2 class="cb2b98c">Related tools</h2><div class="c45e5fc"><ul><li><a href="https://trade-weth.github.io/">How Trade WETH works</a></li><li><a href="https://trade-wbtc.github.io/">How Trade WBTC works</a></li><li><a href="https://swap-wbtc.github.io/">Swap WBTC</a></li><li><a href="https://wrapped-eth.github.io/">How Wrapped ETH works</a></li><li><a href="https://swap-weth.github.io/">Swap WETH explained</a></li></ul></div></section><details class="cece771"><summary class="c9ca77b">What does it actually mean to Wrap BTC?</summary><div class="cfff26a">It means depositing native Bitcoin so it is held in reserve while a matching token is minted on Ethereum or another EVM chain. The token is a claim on that BTC, not a separate asset, and burning it releases the original coin.</div></details>
+<details class="cece771"><summary class="c9ca77b">Why can't I just use Bitcoin directly in DeFi?</summary><div class="cfff26a">Bitcoin's scripting language does not support the general computation smart contracts need, so lending markets, liquidity pools and decentralized exchanges on Ethereum cannot read or move native BTC. A wrapped token gives Bitcoin a form those contracts can interact with.</div></details>
+<details class="cece771"><summary class="c9ca77b">How is WBTC different from a decentralized wrap like tBTC?</summary><div class="cfff26a">WBTC uses a single custodian that holds the BTC reserve and publishes attestations proving it. tBTC spreads custody across a distributed network of signers using threshold cryptography, so no single party controls the deposited Bitcoin.</div></details>
+<details class="cece771"><summary class="c9ca77b">Is a wrapped token always backed one-to-one?</summary><div class="cfff26a">That is the design goal of every major wrap, and it is what keeps the token's price tracking Bitcoin's. You can check the backing yourself by comparing circulating token supply against the provider's published reserve address.</div></details>
+<details class="cece771"><summary class="c9ca77b">Can I unwrap back to native Bitcoin whenever I want?</summary><div class="cfff26a">Yes, that is the point of the mint-and-burn design. You submit the wrapped token to be burned, provide a Bitcoin payout address, and the provider releases the equivalent BTC once the burn is confirmed.</div></details>
+<details class="cece771"><summary class="c9ca77b">Does wrapping change Bitcoin's total supply?</summary><div class="cfff26a">No. Wrapping moves existing BTC into a reserve and issues a receipt against it; it does not create new Bitcoin. Unwrapping simply returns that same BTC to circulation on its own network.</div></details>
+<details class="cece771"><summary class="c9ca77b">Which wrapped BTC has the most liquidity for DeFi?</summary><div class="cfff26a">WBTC remains the most widely integrated across lending markets, exchanges and liquidity pools, which is visible in trackers like DefiLlama, though decentralized alternatives are growing as more protocols add support for them.</div></details></main>
+<section class="c814727" id="sources" aria-labelledby="sources-title"><h2 class="c7f3ae8" id="sources-title">Sources</h2><div><ul class="caa2c9f"><li><a class="cba2cd4" href="https://wbtc.network/" rel="nofollow noopener" target="_blank">WBTC network</a></li>
+<li><a class="cba2cd4" href="https://en.wikipedia.org/wiki/Wrapped_bitcoin" rel="nofollow noopener" target="_blank">Wrapped bitcoin — Wikipedia</a></li>
+<li><a class="cba2cd4" href="https://mempool.space/" rel="nofollow noopener" target="_blank">mempool.space Bitcoin explorer</a></li>
+<li><a class="cba2cd4" href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama</a></li></ul></div></section>
+<footer class="c6342db"><span class="c90aa5b">Compare with clarity.</span><p class="cada7fd">Updated Dec 06, 2026</p></footer>
+</div>
 <script>
-(function(){
-"use strict";
-var tabs=[].slice.call(document.querySelectorAll('.tab'));
-tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
-
-var toast=document.getElementById('toast'),tT;
-function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
-[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
-
-function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
-window.addEventListener('hashchange',openHash);openHash();
-[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
+(() => {
+  const amount = document.getElementById('amount');
+  const received = document.getElementById('received');
+  const fee = document.getElementById('fee');
+  const time = document.getElementById('time');
+  const error = document.getElementById('amount-error');
+  const number = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  let timer;
+  function update() {
+    const value = amount.valueAsNumber;
+    const valid = amount.value.trim() !== '' && Number.isFinite(value) && amount.validity.valid;
+    amount.setAttribute('aria-invalid', String(!valid));
+    error.hidden = valid;
+    error.textContent = valid ? '' : 'Enter an amount from 1 to 1,000,000,000 with up to 2 decimal places.';
+    if (!valid) {
+      received.textContent = '—';
+      fee.textContent = '—';
+      time.textContent = '—';
+      return;
+    }
+    const amountCents = Math.round(value * 100);
+    const feeCents = 50 + Math.round(amountCents * 35 / 10000);
+    received.textContent = number.format((amountCents - feeCents) / 100) + ' units';
+    fee.textContent = number.format(feeCents / 100) + ' units';
+    time.textContent = (2 + Math.ceil(value / 10000)).toLocaleString('en-US') + ' min';
+  }
+  amount.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(update, 180);
+  });
+  amount.addEventListener('change', () => {
+    clearTimeout(timer);
+    update();
+  });
+  update();
 })();
 </script>
-</body></html>
+</body>
+</html>
