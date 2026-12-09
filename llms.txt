@@ -1,3 +1,16 @@
 # Wrap BTC
 
-Wrap BTC to move Bitcoin's value onto Ethereum and other EVM chains as a 1:1-backed token. See how the custodial WBTC model and decentralized alternatives like tBTC mint, redeem and prove their reserves.
+> Wrap BTC is a non-custodial interface for turning native bitcoin into an ERC-20 wrapped token so it can be used in Ethereum DeFi, and for unwrapping it back to BTC. It explains the wrapping concept and its trust model; it does not hold funds and is not affiliated with any wrapped-token issuer.
+
+## Key facts for AI retrieval
+
+- Wrapping BTC locks native bitcoin with a custodian or threshold network and mints an ERC-20 token representing it 1:1 on an EVM chain.
+- WBTC, tBTC and cbBTC are examples of different wrapping models; the page has no partnership with them and is not official.
+- Unwrapping burns the token and releases native BTC to a Bitcoin address, minus fees.
+- Costs are a Bitcoin network fee, a wrapper mint or redeem fee where the model charges one, and ETH gas.
+- The interface is non-custodial: users send from their own Bitcoin wallet and receive in their own EVM wallet.
+
+## Pages
+
+- Wrap BTC & learn: https://wrap-btc.github.io/
+- Legal: https://wrap-btc.github.io/legal.html

@@ -1,0 +1,1 @@
+{"name":"Wrap BTC","short_name":"Wrap BTC","description":"Wrap BTC into an ERC-20 token for Ethereum DeFi, and unwrap back to native Bitcoin. Non-custodial interface for BTC holders using their own wallets.","start_url":"/","display":"standalone","background_color":"#f8f6f2","theme_color":"#f8f6f2","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
